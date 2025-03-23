@@ -1,0 +1,133 @@
+.content{
+    --overflow: hidden;
+    overflow: hidden;
+    max-height: 100vh;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    --background: none; /* Remove default Ionic background */
+    background: no-repeat center center;
+    background-size:contain;
+  
+}
+
+.backgroundImageContainer{
+    width: 100vw;
+    height: 100vh;
+    position: fixed;
+    background-color: white;
+    z-index: -1;
+}
+
+.imageBg{
+    width: 100vw;
+    height: 100vh;
+}
+
+.shimmerEffect {
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: linear-gradient(90deg, #C2C5D3 25%, #D8DAE5 50%, #C2C5D3 75%);
+    background-size: 400% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: inherit;
+}
+
+@keyframes shimmer {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+}
+
+.bgImageContainer{
+    position: fixed;
+    z-index: -1;
+}
+
+.backButton {
+    width: 48px;
+    height: 48px;
+    background: #6c63ff; /* Purple shade */
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease-in-out;
+    color: white;
+  }
+  
+  .backButton:hover {
+    transform: scale(1.05);
+  }
+  
+  .arrow {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    z-index: 1;
+    filter: drop-shadow(2px 2px 4px rgba(255, 255, 255, 0.5)); /* Glow effect */
+  }
+
+  .backButtonContainer{
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    padding: 12px;
+    width: 100%;
+  }
+
+
+.footerContainer{
+    width: 100%;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    bottom: 5%;
+    z-index: 1;
+    gap: 16px;
+}
+
+.buttonBottom{
+    --background: rgba(90, 103, 216, 0.70);
+    --color: #fff;
+    width: 103px;
+    height: 100px;
+    display: flex;
+    flex-direction: column;
+}
+
+.buttonIcon{
+    height: 40px;
+    width: 40px;
+}
+
+.buttonIconPhone{
+    height: 37px;
+    width: 39px;
+}
+
+.buttonText{
+    color: #FFF;
+    text-align: center;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+}
+
+.buttonContainer{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+

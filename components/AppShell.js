@@ -2,7 +2,7 @@ import { createAnimation, IonApp, IonRouterOutlet, setupIonicReact} from '@ionic
 import { IonReactRouter } from '@ionic/react-router';
 import { Route } from 'react-router-dom';
 import Homepage from './AppRoutes/HomePage/Homepage';
-
+import Preview from './AppRoutes/PreviewPage/Preview';
 
 setupIonicReact({});
 
@@ -10,7 +10,8 @@ const AppRoutes = (animationBuilder) => {
     return (
       <IonReactRouter animation={animationBuilder}>
         <IonRouterOutlet id="main">
-          <Route path="/" component={Homepage} exact={true} />
+            <Route path="/" component={Homepage} exact={true} />
+            <Route path="/preview/" component={Preview} exact={true} />
         </IonRouterOutlet>
       </IonReactRouter>
     )
