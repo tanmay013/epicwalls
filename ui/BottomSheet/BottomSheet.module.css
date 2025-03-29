@@ -1,0 +1,59 @@
+.bottomSheet {
+    --height: auto;
+    --border-radius: 24px 24px 0px 0px;
+    --background: none;
+    --ion-color-step-350: #fff;
+    --ion-background-color-step-350: #fff;
+    --box-shadow: 0px 8px 18px 0px rgba(0, 0, 0, 0.25);
+    box-shadow: 0px 8px 18px 0px rgba(0, 0, 0, 0.25);
+  }
+  
+  .sheetContainer {
+    padding: 16px 32px 32px 32px;
+    background: rgba(136, 146, 225, 0.8);
+    border-radius: 24px 24px 0px 0px;
+  }
+  
+  .dragHandle {
+    width: 60px;
+    height: 5px;
+    background: #fff;
+    border-radius: 10px;
+    margin: 0 auto 10px auto;
+  }
+  
+  .title {
+    color: #FFF;
+    font-family: 'Poppins', sans-serif;
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    margin-bottom: 32px;
+  }
+  
+  .radioItem {
+    --color: white;
+    --border-color: white;
+    --background: transparent;
+    --border-style: none;
+    color: white;
+    position: relative;
+    margin-bottom: 8px;
+  }
+  
+  .applyButton {
+    margin-top: 20px;
+    background: #ffffff;
+    color: rgba(103, 114, 229, 1);
+    font-weight: bold;
+  }
+
+  .radiobuttonIcon{
+   
+    font-size: 24px;
+    color: white;
+    position: fixed;
+    left: 32px;
+    font-weight: 800;
+  }

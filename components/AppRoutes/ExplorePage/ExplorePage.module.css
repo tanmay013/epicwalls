@@ -1,0 +1,59 @@
+.wallpaperGrid {
+    padding: 0px 16px 24px 16px;
+    gap: 16px;
+    width: 100%;
+    margin-bottom: 10vh;
+    display: flex;
+    justify-content: flex-start;
+    flex-direction: column;
+}
+
+.wallpaperInnerContainer{
+    width: 100%;
+}
+
+.collectionHeader{
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.collectionHeaderText{
+    color: #2D2D40;
+    font-family: "Inter", sans-serif;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.collectionHeaderLinkText{
+    color: #4C5FD5;
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+}
+
+.wallpaperCardContainer{
+    margin-top: 12px;
+    max-width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    overflow-x: auto;
+    height: 20vh;
+    gap: 16px;
+}
+
+.overlayCardContainer{
+    margin-top: 12px;
+    max-width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between; 
+    gap: 16px;
+    margin-bottom: 32px;
+}

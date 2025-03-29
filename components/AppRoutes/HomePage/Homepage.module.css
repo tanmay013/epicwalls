@@ -10,25 +10,30 @@
     width: 100%;
     height: auto;
     z-index: 10;
+    box-shadow: none !important;
+    --box-shadow:none !important;
 }
 
 .title{
-    color: #1A1A1A;
+    color: #222;
     font-family: "Poppins", sans-serif;
     font-style: normal;
     line-height: normal;
     margin: 0px;
-    font-size: 2rem; /* Adjust size */
-    font-weight: bold;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
 }
 
 .subtitle{
     font-family: "Inter", sans-serif;
     font-style: normal;
-    font-weight: 600;
     line-height: normal;
-    font-size: 0.95rem;
-    color: #666; /* Softer color */
+    font-size: 1rem;
+    font-weight: 400;
+    color: #666;
+    margin-top: 2px;
+    letter-spacing: -0.5px;
 }
 
 .wallpaperGrid {
@@ -95,11 +100,14 @@
     align-items: center;
     width: 80%;
     height: 100%;
-    border-radius: 29px;
-    background: #E1E3F0;
-    box-shadow: 0px 8px 18px 0px rgba(0, 0, 0, 0.25);
     transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
     transform: scale(1);
+
+    background: rgba(255, 255, 255, 0.6); /* Light glass effect */
+    backdrop-filter: blur(10px);
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .footerMainDark{
@@ -109,7 +117,7 @@
     align-items: center;
     width: 80%;
     height: 100%;
-    border-radius: 29px;
+    border-radius: 12px;
     background: #5A67D8;
     box-shadow: 0px 8px 18px 0px rgba(0, 0, 0, 0.25); 
     transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
@@ -118,15 +126,15 @@
 
 .activeButton{
     padding: 4px 16px;
-    border-radius: 19px;
-    background: #5A67D8;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #a29bfe 0%, #6c5ce7 100%);
     transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
     transform: scale(1.1);
 }
 
 .activeLight{
     padding: 4px 16px;
-    border-radius: 19px;
+    border-radius: 12px;
     background: #fff;
 }
 

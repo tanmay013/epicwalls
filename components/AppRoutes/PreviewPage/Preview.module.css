@@ -48,9 +48,9 @@
 }
 
 .backButton {
-    width: 48px;
-    height: 48px;
-    background: #6c63ff; /* Purple shade */
+    width: 40px;
+    height: 40px;
+    background: rgba(90, 103, 216, 0.8);
     border-radius: 12px;
     display: flex;
     align-items: center;
@@ -95,22 +95,24 @@
 }
 
 .buttonBottom{
-    --background: rgba(90, 103, 216, 0.70);
+    --background: rgba(90, 103, 216, 0.8);
     --color: #fff;
-    width: 103px;
-    height: 100px;
+    --border-radius: 14px;
+    border-radius: 14px;
+    width: 104px;
+    height: 96px;
     display: flex;
     flex-direction: column;
 }
 
 .buttonIcon{
-    height: 40px;
-    width: 40px;
+    height: 32px;
+    width: 32px;
 }
 
 .buttonIconPhone{
-    height: 37px;
-    width: 39px;
+    height: 29px;
+    width: 31px;
 }
 
 .buttonText{

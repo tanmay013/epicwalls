@@ -1,4 +1,4 @@
-package com.mycompany.myapp.plugins;
+package com.mycompany.epicwalls.plugins;
 
 import android.app.WallpaperManager;
 import android.content.Context;

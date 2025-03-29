@@ -1,10 +1,12 @@
 'use client'
-import { IonContent, IonPage, useIonViewDidEnter, useIonRouter } from '@ionic/react';
+import { IonContent, IonPage, useIonViewDidEnter, useIonRouter, IonHeader } from '@ionic/react';
 import styles from "./Homepage.module.css";
 import { useEffect, useRef, useState } from 'react';
 import { Preferences } from '@capacitor/preferences';
+import HomeComponent from '../HomeComponent/HomeComponent';
+import ExplorePage from '../ExplorePage/ExplorePage';
 
-export default function Homepage() {
+const Homepage = () => {
 
     const data = [{
         id: 1,
@@ -26,7 +28,7 @@ export default function Homepage() {
         image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
     }, {
         id: 7,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
+        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Minimal/nature-themed-k-mobile-wallpaper-vine-grapevine-191629721.webp'
     }, {
         id: 8,
         image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
@@ -130,7 +132,6 @@ export default function Homepage() {
 
     const contentRef = useRef(null);
     const router = useIonRouter();
-    const [loadedImages, setLoadedImages] = useState({}); // Track image load states
     const [activePage, setActivePage] = useState('home');
 
     useIonViewDidEnter(async() => {
@@ -140,17 +141,13 @@ export default function Homepage() {
           })
     })
 
-    const handleImageClick = async (imageUrl) => {
-        await Preferences.set({
-            key: 'selectedImage',
-            value: `${imageUrl}`
-        });
-        router.push('/preview/');
-    };
-
-    const handleImageLoad = (index) => {
-      setLoadedImages((prev) => ({ ...prev, [index]: true }));
-    };
+    useEffect(() => {
+        console.log(JSON.stringify(router.routeInfo), 'routes inforsss')
+        if (router.routeInfo.search) {
+            const params = router.routeInfo.search.split("=")[1];
+            setActivePage(params);
+        }
+    }, [router.routeInfo])
 
     useEffect(() => {
         const isScrolling = { current: false };
@@ -212,66 +209,52 @@ export default function Homepage() {
         };
     }, []);
 
+    const headerData = (activePage) => {
+        if (activePage === 'home') {
+            return "Find Your Vibe";
+        } else if (activePage === 'category') {
+            return "Categories";
+        } else {
+            return "Trending";
+        }
+    };
+
+    const subHeaderData = (activePage) => {
+        if (activePage === 'home') {
+            return "100+ Handpicked Wallpapers Just for You";
+        } else if (activePage === 'category') {
+            return "Discover wallpapers by category";
+        } else {
+            return "Discover the hottest wallpapers trending now!";
+        }
+    };
+
 
     return (
         <IonPage>
-            <div className={styles.headerContainer}>
-                <h1 className={styles.title}> Find your vibe </h1>
-                <p className={styles.subtitle}>100+ Handpicked Wallpapers Just for You</p>
-            </div>
+            <IonHeader className={styles.headerContainer}>
+                <h1 className={styles.title}> {headerData(activePage)} </h1>
+                <p className={styles.subtitle}>{subHeaderData(activePage)}</p>
+            </IonHeader>
             <IonContent className={styles.content} ref={contentRef}>
-                <div className={styles.wallpaperGrid}>
-                    <div className={styles.gridInner}>
-                        {data.map((wallpaper, index) => {
-                            if (index % 2 === 0) {
-                                return (
-                                    <div className={index === 0 ? styles.smallCard : styles.walpaperCard} key={wallpaper.id} onClick={() => { handleImageClick(wallpaper.image); }}>
-                                    {!loadedImages[index] && <div className={styles.shimmerEffect}></div>}
-                                    <img
-                                        className={styles.wallpaperImage}
-                                        src={wallpaper.image}
-                                        alt="wallpaper"
-                                        onLoad={() => handleImageLoad(index)}
-                                        style={{ opacity: loadedImages[index] ? 1 : 0, transition: "opacity 0.5s ease-in-out" }} // Smooth fade-in
-                                    />
-                                    </div>
-                                );
-                            }
-                        })}
-                    </div>
-                    <div className={styles.gridInner}>
-                        {data.map((wallpaper, index) => {
-                            if (index % 2 !== 0) {
-                                return (
-                                    <div className={index === 0 ? styles.smallCard : styles.walpaperCard} key={wallpaper.id} onClick={() => { handleImageClick(wallpaper.image); }}>
-                                    {!loadedImages[index] && <div className={styles.shimmerEffect}></div>}
-                                    <img
-                                        className={styles.wallpaperImage}
-                                        src={wallpaper.image}
-                                        alt="wallpaper"
-                                        onLoad={() => handleImageLoad(index)}
-                                        style={{ opacity: loadedImages[index] ? 1 : 0, transition: "opacity 0.5s ease-in-out" }} // Smooth fade-in
-                                    />
-                                    </div>
-                                );
-                            }
-                        })}
-                    </div>
-                </div>
+                {activePage === 'home' && <HomeComponent wallpaperData={data}  />}
+                {activePage === 'category' && <ExplorePage />}
             </IonContent>
             <div className={styles.footerContainer}>
                 <div className={activePage === 'trending' ? styles.footerMainDark : styles.footerMain}>
                     <div className={activePage === 'home' ? styles.activeButton : styles.inactiveButton} onClick={() => { setActivePage('home'); }}>
-                        <img className={styles.buttonImage} src={(activePage === 'home' || activePage === 'trending') ? '/Home.png' : 'HomeInactive.svg'} alt="home" />
+                        <img className={styles.buttonImage} src={(activePage === 'home' || activePage === 'trending') ? '/Home.png' : '/HomeInactive.svg'} alt="home" />
                     </div>
                     <div className={activePage === 'category' ? styles.activeButton : styles.inactiveButton} onClick={() => { setActivePage('category'); }}>
-                        <img style={(activePage === 'category' || activePage === 'trending') ? {width: '26px', height: '26px', margin: '2px 2px'} : {width: '30px', height: '30px'}} src={(activePage === 'category' || activePage === 'trending') ? '/Application.svg' : 'ApplicationInactive.svg'} alt="home" />
+                        <img style={(activePage === 'category' || activePage === 'trending') ? {width: '26px', height: '26px', margin: '2px 2px'} : {width: '30px', height: '30px'}} src={(activePage === 'category' || activePage === 'trending') ? '/Application.svg' : '/ApplicationInactive.svg'} alt="home" />
                     </div>
                     <div className={activePage === 'trending' ? styles.activeLight : styles.inactiveButton} onClick={() => { setActivePage('trending'); }}>
-                        <img style={activePage === 'trending' ? {width: '30px', height: '30px', margin: '0px'} : {width: '30px', height: '30px'}} className={styles.buttonImage} src={activePage === 'trending' ? '/Trending.svg' : 'TrendingInactive.svg'} alt="home" />
+                        <img style={activePage === 'trending' ? {width: '30px', height: '30px', margin: '0px'} : {width: '30px', height: '30px'}} className={styles.buttonImage} src={activePage === 'trending' ? '/Trending.svg' : '/TrendingInactive.svg'} alt="home" />
                     </div>
                 </div>
             </div>
         </IonPage>
     );
 }
+
+export default Homepage;
