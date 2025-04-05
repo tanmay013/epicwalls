@@ -5,134 +5,62 @@ import { useEffect, useRef, useState } from 'react';
 import { Preferences } from '@capacitor/preferences';
 import HomeComponent from '../HomeComponent/HomeComponent';
 import ExplorePage from '../ExplorePage/ExplorePage';
+import ImageCarousel from '@/ui/ImageCarousel/ImageCarousel';
+import { App } from '@capacitor/app';
+import axios from 'axios';
+
+const getHomeImages = async(setImageData, imageData, setIsLoading, setError) => {
+        const body = {
+            "key": "epicwalls",
+            "page": imageData?.page ? imageData.page + 1 : 1,
+            "limit": 10
+        };
+        const url = 'https://code-hustler.com/api/data';
+        await axios.post(url,body)
+            .then(async res => { imageData?.items?.length > 0 ? setImageData({...res.data, items: [...imageData.items, ...res.data.items]}) : setImageData(res.data); setIsLoading(false); setError(false); })
+            .catch(async error => { setError(true); })        
+};
+
+const getCategoryImages = async(setCategoryData, setIsLoading, setError) => {
+    const body = {
+        "key": "epicwalls"
+    };
+    const url = 'https://code-hustler.com/api/categories';
+    await axios.post(url,body)
+        .then(async res => { setCategoryData(res.data?.categories); setIsLoading(false); setError(false); })
+        .catch(async error => { setError(true); })        
+};
+
+
+function extractIds(data) {
+    if (data?.items?.length > 0) {
+        return data.items.map(item => item._id);  
+    }
+    return [];
+}
+
+const getTrendingData = async(setTrendingData, trendingData, setIsLoading, setError) => {
+    const body = {
+        "key": "epicwalls",
+        "page": trendingData?.page ? trendingData.page + 1 : 1,
+        "limit": 10,
+        "excludedIds": extractIds(trendingData)
+    };
+    const url = 'https://code-hustler.com/api/trending';
+    await axios.post(url,body)
+        .then(async res => { trendingData?.items?.length > 0 ? setTrendingData({...res.data, items: [...trendingData.items, ...res.data.items]}) : setTrendingData(res.data); setIsLoading(false); setError(false); })
+        .catch(async error => { setError(true); })        
+};
 
 const Homepage = () => {
-
-    const data = [{
-        id: 1,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    }, {
-        id: 2,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/naruto.jpg'
-    }, {
-        id: 3,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/demon-art.png'
-    }, {
-        id: 4,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/goku.png'
-    }, {
-        id: 5,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    }, {
-        id: 6,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    }, {
-        id: 7,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Minimal/nature-themed-k-mobile-wallpaper-vine-grapevine-191629721.webp'
-    }, {
-        id: 8,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    }, {
-        id: 9,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    },  {
-        id: 10,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    }, {
-        id: 11,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    }, {
-        id: 12,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/naruto.jpg'
-    }, {
-        id: 13,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/demon-art.png'
-    }, {
-        id: 14,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/goku.png'
-    }, {
-        id: 15,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    }, {
-        id: 16,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    }, {
-        id: 17,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    }, {
-        id: 18,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    }, {
-        id: 19,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    },  {
-        id: 20,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    }, {
-        id: 21,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    }, {
-        id: 22,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/naruto.jpg'
-    }, {
-        id: 23,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/demon-art.png'
-    }, {
-        id: 24,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/goku.png'
-    }, {
-        id: 25,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    }, {
-        id: 26,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    }, {
-        id: 27,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    }, {
-        id: 28,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    }, {
-        id: 29,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    },  {
-        id: 30,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    }, {
-        id: 31,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    }, {
-        id: 32,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/naruto.jpg'
-    }, {
-        id: 33,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/demon-art.png'
-    }, {
-        id: 34,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/goku.png'
-    }, {
-        id: 35,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    }, {
-        id: 36,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    }, {
-        id: 37,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    }, {
-        id: 38,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    }, {
-        id: 39,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    },  {
-        id: 40,
-        image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-    }];
-
     const contentRef = useRef(null);
     const router = useIonRouter();
-    const [activePage, setActivePage] = useState('home');
+    const [activePage, setActivePage] = useState('');
+    const [categoryData, setCategoryData] = useState([]);
+    const [imageData, setImageData] = useState([]);
+    const [isLoading, setIsLoading] = useState(false);
+    const [trendingData, setTrendingData] = useState({});
+    const [error, setError] = useState(false);
 
     useIonViewDidEnter(async() => {
         await Preferences.set({
@@ -229,26 +157,83 @@ const Homepage = () => {
         }
     };
 
+    useEffect(() => {
+        if (router.routeInfo.routeAction == "pop" && (router.routeInfo.search == '?page=category' || router.routeInfo.search == '?page=trending') && router.routeInfo.lastPathname == '/home') {
+            router.push("/home?page=home", "root", "replace");
+        }
+    }, [router.routeInfo.pathname, router.routeInfo.search]);
+
+    useEffect(() => {
+        const handleBack = (event) => {
+            if (!router.routeInfo.prevRouteLastPathname || router.routeInfo.search === '?page=home') {
+                App.exitApp();
+            }
+        };
+        document.addEventListener("ionBackButton", handleBack);
+        return () => {
+          document.removeEventListener("ionBackButton", handleBack);
+        };
+      }, [router]);
+
+    useEffect(() => {
+        if (activePage === 'home' && !isLoading && !imageData?.items?.length) {
+            setIsLoading(true);
+            getHomeImages(setImageData, imageData, setIsLoading, setError);
+        } else if (activePage === 'category' && !isLoading && !categoryData?.length) {
+            setIsLoading(true);
+            getCategoryImages(setCategoryData, setIsLoading, setError);
+        } else if (activePage === 'trending' && !isLoading && !trendingData?.items?.length) {
+            setIsLoading(true);
+            getTrendingData(setTrendingData, trendingData, setIsLoading, setError);
+        }
+    }, [activePage])
+
+    console.log(trendingData, 'kkkaaa');
+
+    const handleMoreImages = () => {
+        if (activePage == 'home') {
+            if (imageData?.page < imageData?.totalPages) {
+                getHomeImages(setImageData, imageData, setIsLoading, setError);
+            }
+        } else if (activePage == 'trending') {
+            if (trendingData?.page < trendingData?.totalPages) {
+                getTrendingData(setTrendingData, trendingData, setIsLoading, setError);
+            }
+        }
+    };
+
+    useEffect(() => {
+        if (error) {
+            if (activePage === 'home') {
+                getHomeImages(setImageData, imageData, setIsLoading, setError);
+            } else if (activePage === 'category') {
+                getCategoryImages(setCategoryData, setIsLoading, setError);
+            } else if (activePage === 'trending') {
+                getTrendingData(setTrendingData, trendingData, setIsLoading, setError);
+            }
+        }
+    }, [error])
 
     return (
         <IonPage>
-            <IonHeader className={styles.headerContainer}>
+            <IonHeader className={styles.headerContainer} style={activePage == 'trending' ? {padding: '16px 16px 16px'} : {}}>
                 <h1 className={styles.title}> {headerData(activePage)} </h1>
                 <p className={styles.subtitle}>{subHeaderData(activePage)}</p>
             </IonHeader>
             <IonContent className={styles.content} ref={contentRef}>
-                {activePage === 'home' && <HomeComponent wallpaperData={data}  />}
-                {activePage === 'category' && <ExplorePage />}
+                {activePage === 'home' && <HomeComponent wallpaperData={imageData} isLoading={isLoading} getMoreImages={handleMoreImages} />}
+                {activePage === 'category' && <ExplorePage categoryData={categoryData} isLoading={isLoading} />}
+                {activePage === 'trending' && <ImageCarousel wallpaperData={trendingData} isLoading={isLoading} getMoreImages={handleMoreImages}  />}
             </IonContent>
             <div className={styles.footerContainer}>
                 <div className={activePage === 'trending' ? styles.footerMainDark : styles.footerMain}>
-                    <div className={activePage === 'home' ? styles.activeButton : styles.inactiveButton} onClick={() => { setActivePage('home'); }}>
+                    <div className={activePage === 'home' ? styles.activeButton : styles.inactiveButton} onClick={() => { router.push("/home?page=home");}}>
                         <img className={styles.buttonImage} src={(activePage === 'home' || activePage === 'trending') ? '/Home.png' : '/HomeInactive.svg'} alt="home" />
                     </div>
-                    <div className={activePage === 'category' ? styles.activeButton : styles.inactiveButton} onClick={() => { setActivePage('category'); }}>
+                    <div className={activePage === 'category' ? styles.activeButton : styles.inactiveButton} onClick={() => { router.push("/home?page=category"); }}>
                         <img style={(activePage === 'category' || activePage === 'trending') ? {width: '26px', height: '26px', margin: '2px 2px'} : {width: '30px', height: '30px'}} src={(activePage === 'category' || activePage === 'trending') ? '/Application.svg' : '/ApplicationInactive.svg'} alt="home" />
                     </div>
-                    <div className={activePage === 'trending' ? styles.activeLight : styles.inactiveButton} onClick={() => { setActivePage('trending'); }}>
+                    <div className={activePage === 'trending' ? styles.activeLight : styles.inactiveButton} onClick={() => { router.push("/home?page=trending"); }}>
                         <img style={activePage === 'trending' ? {width: '30px', height: '30px', margin: '0px'} : {width: '30px', height: '30px'}} className={styles.buttonImage} src={activePage === 'trending' ? '/Trending.svg' : '/TrendingInactive.svg'} alt="home" />
                     </div>
                 </div>

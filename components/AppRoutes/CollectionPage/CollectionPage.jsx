@@ -3,6 +3,7 @@ import { IonPage, IonContent, useIonViewWillEnter, useIonRouter, IonHeader } fro
 import styles from "./CollectionPage.module.css";
 import { useEffect, useRef, useState } from "react";
 import HomeComponent from "../HomeComponent/HomeComponent";
+import axios from "axios";
 
 function getCollectionName(url) {
     if (url) {
@@ -16,132 +17,33 @@ function capitalizeFirstLetter(str) {
     return str.charAt(0).toUpperCase() + str.slice(1);
 }
 
-const wallpaperData = [{
-    id: 1,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-}, {
-    id: 2,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/naruto.jpg'
-}, {
-    id: 3,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/demon-art.png'
-}, {
-    id: 4,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/goku.png'
-}, {
-    id: 5,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-}, {
-    id: 6,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-}, {
-    id: 7,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Minimal/nature-themed-k-mobile-wallpaper-vine-grapevine-191629721.webp'
-}, {
-    id: 8,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-}, {
-    id: 9,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-},  {
-    id: 10,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-}, {
-    id: 11,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-}, {
-    id: 12,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/naruto.jpg'
-}, {
-    id: 13,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/demon-art.png'
-}, {
-    id: 14,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/goku.png'
-}, {
-    id: 15,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-}, {
-    id: 16,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-}, {
-    id: 17,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-}, {
-    id: 18,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-}, {
-    id: 19,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-},  {
-    id: 20,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-}, {
-    id: 21,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-}, {
-    id: 22,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/naruto.jpg'
-}, {
-    id: 23,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/demon-art.png'
-}, {
-    id: 24,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/goku.png'
-}, {
-    id: 25,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-}, {
-    id: 26,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-}, {
-    id: 27,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-}, {
-    id: 28,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-}, {
-    id: 29,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-},  {
-    id: 30,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-}, {
-    id: 31,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-}, {
-    id: 32,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/naruto.jpg'
-}, {
-    id: 33,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/demon-art.png'
-}, {
-    id: 34,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/goku.png'
-}, {
-    id: 35,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-}, {
-    id: 36,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-}, {
-    id: 37,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-}, {
-    id: 38,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-}, {
-    id: 39,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-},  {
-    id: 40,
-    image: 'https://wallpaper-video.b-cdn.net/Wallpaper/Anime/wallpapersden.com_solo-leveling-8k-art_2160x3840.jpg'
-}];
+const getHomeImages = async(setCategoryData, categoryData, setIsLoading, setError, title) => {
+    const body = {
+        "key": "epicwalls",
+        "page": categoryData?.page ? categoryData.page + 1 : 1,
+        "limit": 10,
+        "category": capitalizeFirstLetter(title)
+    };
+    const url = 'https://code-hustler.com/api/data';
+    await axios.post(url,body)
+        .then(async res => { categoryData?.items?.length > 0 ? setCategoryData({...res.data, items: [...categoryData.items, ...res.data.items]}) : setCategoryData(res.data); setIsLoading(false); setError(false); })
+        .catch(async error => { setError(true); })        
+};
 
 export default function CollectionPage() {
     const [title, setTitle] = useState('');
+    const [categoryData, setCategoryData] = useState([]);
+    const [isLoading, setIsLoading] = useState(false);
+    const [error, setError] = useState(false);
     const contentRef = useRef(null);
     const router = useIonRouter();
+
+    useEffect(() => {
+        if (!categoryData?.items?.length && title) {
+            setIsLoading(true);
+            getHomeImages(setCategoryData, categoryData, setIsLoading, setError, title);
+        }
+    }, [categoryData, title]);
 
     useIonViewWillEnter(() => {
         const getTitle = () => {
@@ -227,6 +129,11 @@ export default function CollectionPage() {
         };
     }, []);
 
+    const handleMoreImages = () => {
+        if (categoryData?.page < categoryData?.totalPages) {
+            getHomeImages(setCategoryData, categoryData, setIsLoading, setError, title);
+        }
+    };
 
     return (
         <IonPage>
@@ -235,7 +142,7 @@ export default function CollectionPage() {
                 <p className={styles.subtitle}>{subHeaderData()}</p>
             </IonHeader>
             <IonContent className={styles.content} ref={contentRef}>
-                <HomeComponent wallpaperData={wallpaperData}  />
+                <HomeComponent wallpaperData={categoryData} isLoading={isLoading} getMoreImages={handleMoreImages} homeLoader={false}  />
             </IonContent>
         </IonPage>
     );

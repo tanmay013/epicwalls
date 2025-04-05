@@ -26,6 +26,27 @@
     transition: transform 0.3s ease-in-out;
     height: 100%;
 }
+.shimmerCard {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    width: 43vw;
+    aspect-ratio: 0.598;
+    border: none;
+    box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+}
+
+.shimmerOverlay {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: 2/1;
+    border: none;
+    box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease-in-out;
+}
 
 .walpaperCard:active, .overlayCard:active{
     box-shadow: 0 6px 15px rgba(102, 102, 102, 0.6), 

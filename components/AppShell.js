@@ -4,6 +4,7 @@ import { Route } from 'react-router-dom';
 import Homepage from './AppRoutes/HomePage/Homepage';
 import Preview from './AppRoutes/PreviewPage/Preview';
 import CollectionPage from './AppRoutes/CollectionPage/CollectionPage';
+import AppSpash from './AppRoutes/AppSplash/AppSplash';
 
 setupIonicReact({});
 
@@ -11,7 +12,8 @@ const AppRoutes = (animationBuilder) => {
     return (
       <IonReactRouter >
         <IonRouterOutlet animation={animationBuilder} id="main">
-            <Route path="/" component={Homepage} exact={true} />
+            <Route path="/" component={AppSpash} exact={true} />
+            <Route path="/home" component={Homepage} exact={true} />
             <Route path="/preview/" component={Preview} exact={true} />
             <Route path="/collection/:colname" component={CollectionPage} exact={true} />
         </IonRouterOutlet>
