@@ -19,13 +19,10 @@ const ImageCarousel = ({wallpaperData, isLoading, getMoreImages}) => {
         const height = window.innerHeight;
         const width = window.innerWidth;
         if (height / width > 1.8) {
-            console.log('verti');
             return "87%";
         } else if (width / height > 1.8) {
-            console.log('hori');
             return "84%";
         } else {
-            console.log('norm');
             return "84%";
         }
     };
@@ -40,7 +37,7 @@ const ImageCarousel = ({wallpaperData, isLoading, getMoreImages}) => {
 
     const handleSlideChange = useCallback((swiper) => {
         const activeIndex = swiper.activeIndex + 1; // Convert 0-based index to 1-based index
-        console.log("Current Slide:", activeIndex);
+        console.log("Current Slide:", activeIndex, lastFetchedIndex);
 
         if (activeIndex >= lastFetchedIndex) {
             console.log("Fetching more images...");
@@ -62,18 +59,17 @@ const ImageCarousel = ({wallpaperData, isLoading, getMoreImages}) => {
             modules={[Pagination]} // Add Pagination module
             onSlideChange={handleSlideChange} // Detect slide change
         >
-    
+        {wallpaperData?.items?.map((data) => (
+            <SwiperSlide key={data._id} className={styles.slides} onClick={() => { handleImageClick(data.imglink); }}>
+                <div className={styles.shimmerEffect} style={{height: getAspectRatio(), display: loadedImages[data._id] ? 'none' : "flex"}}></div>
+                <img className={styles.imageSlided} style={{maxHeight: getAspectRatio(), display: !loadedImages[data._id] ? 'none' : "flex", opacity: loadedImages[data._id] ? 1 : 0, transition: "opacity 0.5s ease-in-out" }} src={data.imglink} alt="slider_images" onLoad={() => handleImageLoad(data._id)} />
+            </SwiperSlide>
+        ))}
         {(!wallpaperData?.items || isLoading) && (
             <SwiperSlide className={styles.slides}>
                 <div className={styles.shimmerEffect} style={{height: getAspectRatio()}} />
             </SwiperSlide>
         )}
-        {wallpaperData?.items?.map((data) => (
-            <SwiperSlide key={data._id} className={styles.slides} onClick={() => { handleImageClick(data.imglink); }}>
-                {!loadedImages[data._id] && <div className={styles.shimmerEffect} style={{height: getAspectRatio()}}></div>}
-                <img className={`${styles.imageSlided} ${loadedImages[data._id] ? styles.fadeIn : ""}`} style={{maxHeight: getAspectRatio()}} src={data.imglink} alt="slider_images" onLoad={() => handleImageLoad(data._id)} />
-            </SwiperSlide>
-        ))}
   </Swiper>
   );
 };

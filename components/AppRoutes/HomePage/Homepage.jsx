@@ -13,7 +13,7 @@ const getHomeImages = async(setImageData, imageData, setIsLoading, setError) => 
         const body = {
             "key": "epicwalls",
             "page": imageData?.page ? imageData.page + 1 : 1,
-            "limit": 10
+            "limit": 8
         };
         const url = 'https://code-hustler.com/api/data';
         await axios.post(url,body)
@@ -43,7 +43,7 @@ const getTrendingData = async(setTrendingData, trendingData, setIsLoading, setEr
     const body = {
         "key": "epicwalls",
         "page": trendingData?.page ? trendingData.page + 1 : 1,
-        "limit": 10,
+        "limit": 6,
         "excludedIds": extractIds(trendingData)
     };
     const url = 'https://code-hustler.com/api/trending';

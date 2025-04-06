@@ -1,0 +1,59 @@
+.backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .modal {
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 1rem;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  }
+  
+  .heading {
+    margin-top: 0px;
+    margin-bottom: 0.75rem;
+    font-family: "Poppins", sans-serif;
+    font-size: 1.25rem;
+  }
+  
+  .description {
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    font-family: "Inter", sans-serif;
+  }
+  
+  .actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  
+  .updateButton,
+  .closeButton {
+    padding: 0.6rem 1.2rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  
+  .updateButton {
+    background-color: #008A5F;
+    color: #ffffff;
+  }
+  
+  .closeButton {
+    background-color: #e0e0e0;
+    color: #333333;
+  }
+  

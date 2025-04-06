@@ -5,6 +5,12 @@ import Homepage from './AppRoutes/HomePage/Homepage';
 import Preview from './AppRoutes/PreviewPage/Preview';
 import CollectionPage from './AppRoutes/CollectionPage/CollectionPage';
 import AppSpash from './AppRoutes/AppSplash/AppSplash';
+import { useEffect, useState } from 'react';
+import { App } from '@capacitor/app';
+import axios from 'axios';
+import UpdateModal from "../ui/UpdateModal/UpdateModal";
+import { Preferences } from '@capacitor/preferences';
+import { Browser } from '@capacitor/browser';
 
 setupIonicReact({});
 
@@ -22,6 +28,66 @@ const AppRoutes = (animationBuilder) => {
 }
 
 const AppShell = () => {
+
+  const [version, setVersion] = useState(null);
+  const [latestVersion, setLatestVersion] = useState(null);
+  const [updateModal, setUpdateModal] = useState(false);
+
+  const openPlayStore = async () => {
+    await Browser.open({
+      url: 'https://play.google.com/store/apps/details?id=com.mycompany.epicwalls'
+    });
+  };
+
+  useEffect(() => {
+    const getCurrentAppVersion = async () => {
+      try {
+        const info = await App.getInfo(); // Gets versionName, versionCode, name, id
+        setVersion(Number(info?.build));
+      } catch (error) {
+        setVersion(Number('2'));
+      }
+    };
+
+    const getAppVersion = async() => {
+      const body = {
+          "app": "Epicwalls"
+      };
+      const url = 'https://code-hustler.com/api/appUpdate';
+      await axios.post(url,body)
+          .then(async res => { setLatestVersion(res.data); })
+          .catch(async error => { console.log(error); })        
+    };
+
+    getAppVersion();
+    getCurrentAppVersion();
+  }, []);
+
+
+  const checkUpdateRequirement = async () => {
+    if (!version || !latestVersion) return;
+
+    const latest = Number(latestVersion.version);
+    const force = latestVersion.forceUpdate;
+
+    if (version < latest) {
+      if (force) {
+        setUpdateModal(true);
+      } else {
+        const today = new Date().toISOString().split('T')[0];
+        const stored = await Preferences.get({ key: "lastUpdatePromptDate" });
+
+        if (stored.value !== today) {
+          await Preferences.set({ key: "lastUpdatePromptDate", value: today });
+          setUpdateModal(true);
+        }
+      }
+    }
+  };
+
+  useEffect(() => {
+    checkUpdateRequirement();
+  }, [version, latestVersion]);
 
   const animationBuilder = (baseEl, opts) => {
     const enteringEl = opts.enteringEl;
@@ -55,6 +121,7 @@ const AppShell = () => {
 
     return (
       <IonApp id="app-dom">
+        <UpdateModal visible={updateModal} isForceUpdate={latestVersion?.forceUpdate} onUpdate={() => { openPlayStore(); }} onClose={() => { setUpdateModal(false); }}  />
         {AppRoutes(animationBuilder)}
       </IonApp>
     );  

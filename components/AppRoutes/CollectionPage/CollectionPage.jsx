@@ -21,7 +21,7 @@ const getHomeImages = async(setCategoryData, categoryData, setIsLoading, setErro
     const body = {
         "key": "epicwalls",
         "page": categoryData?.page ? categoryData.page + 1 : 1,
-        "limit": 10,
+        "limit": 8,
         "category": capitalizeFirstLetter(title)
     };
     const url = 'https://code-hustler.com/api/data';
