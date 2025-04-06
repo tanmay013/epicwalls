@@ -45,7 +45,7 @@ const AppShell = () => {
         const info = await App.getInfo(); // Gets versionName, versionCode, name, id
         setVersion(Number(info?.build));
       } catch (error) {
-        setVersion(Number('2'));
+        setVersion(Number('3'));
       }
     };
 

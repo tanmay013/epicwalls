@@ -1,9 +1,9 @@
 'use client'
-import { IonPage, IonContent, useIonViewWillEnter, IonBackButton, IonIcon, IonButton, IonLabel } from "@ionic/react";
+import { IonPage, IonContent, useIonViewWillEnter, IonBackButton, IonButton, IonLabel } from "@ionic/react";
 import styles from "./Preview.module.css";
 import { Preferences } from "@capacitor/preferences";
 import { useState } from "react";
-import { arrowBack, download, phonePortrait } from "ionicons/icons";
+import { arrowBack } from "ionicons/icons";
 import { DownloadImage } from "../../../plugins/DownloadImage";
 import BottomSheet from "../../../ui/BottomSheet/BottomSheet";
 import Wallpaper from "../../../plugins/SetWallpaper";
@@ -74,19 +74,14 @@ export default function Preview() {
                 </div>
                 <div className={styles.backButtonContainer}>
                     <IonBackButton defaultHref="/" className={styles.backButton} text="" icon={arrowBack} />
+                    <div className={styles.buttonIcon} onClick={handleDownload}>
+                    <img className={styles.buttonIcon} src="/download.svg" alt="download" />
+                    </div> 
+             
                 </div>
                 {!isSheetOpen && <div className={styles.footerContainer}>
-                    <IonButton className={styles.buttonBottom} onClick={handleDownload}>
-                        <div className={styles.buttonContainer}>
-                            <IonIcon className={styles.buttonIcon} src={download} />
-                            <IonLabel className={styles.buttonText}>
-                                Download
-                            </IonLabel>
-                        </div>
-                    </IonButton>
                     <IonButton className={styles.buttonBottom} onClick={() => { setModalType(2); setIsSheetOpen(true); }}>
                         <div className={styles.buttonContainer}>
-                            <IonIcon className={styles.buttonIconPhone} src={phonePortrait} />
                             <IonLabel className={styles.buttonText}>
                                 Apply
                             </IonLabel>

@@ -32,7 +32,7 @@ const WallpaperCard = ({ wallpaper, index, loadedImages, handleImageLoad, handle
   return (
     <div className={ styles.walpaperCard} key={wallpaper.id} onClick={() => { handleImageClick(wallpaper.imglink); }} style={customStyle}>
         {!loadedImages[wallpaper._id] && <div className={styles.shimmerEffect}></div>}
-        {index <= 8 ?  <CachedImage
+        {index <= 5 ?  <CachedImage
         className={styles.wallpaperImage}
             src={wallpaper.imglink}
             alt="wallpaper"
