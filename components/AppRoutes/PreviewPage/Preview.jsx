@@ -16,11 +16,14 @@ export default function Preview() {
     const [isSheetOpen, setIsSheetOpen] = useState(false);
     const [isWallpaperApplied, setIsWallpaperApplied] = useState(false);
     const [modalType, setModalType] = useState(1);
-    const [isLoading, setIsLoading] = useState(false);
+    const [isLoading, setIsLoading] = useState(true);
+    const [isOpacity, setIsOpacity] = useState(true);
 
     useIonViewWillEnter(() => {
         const getImage = async() => {
             const { value } = await Preferences.get({ key: 'selectedImage' });
+            setIsOpacity(true);
+            setIsLoading(true);
             setImageUrl(value);
         };
         getImage();
@@ -68,9 +71,9 @@ export default function Preview() {
             <IonContent className={styles.content}>
                 <BottomSheet isOpen={isSheetOpen} onClose={() => setIsSheetOpen(false)} handleSelection={handleSelection} />
                 <WallpaperSuccessModal isOpen={isWallpaperApplied} onClose={() => setIsWallpaperApplied(false)} modalType={modalType} />
-                <FullPageLoader isLoading={isLoading} />
+                <FullPageLoader isLoading={isLoading} isOpacity={isOpacity} />
                 <div className={styles.backgroundImageContainer}>
-                    {!imageUrl ? <div className={styles.shimmerEffect}></div> : <img className={styles.imageBg} src={imageUrl} alt="bgImage" />}
+                    {imageUrl && <img className={styles.imageBg} src={imageUrl} alt="bgImage" onLoad={() => { setIsLoading(false); setIsOpacity(false); }} />}
                 </div>
                 <div className={styles.backButtonContainer}>
                     <IonBackButton defaultHref="/" className={styles.backButton} text="" icon={arrowBack} />

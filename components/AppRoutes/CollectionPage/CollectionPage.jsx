@@ -136,7 +136,7 @@ export default function CollectionPage() {
     };
 
     return (
-        <IonPage>
+        <IonPage  className={styles.homePage}>
             <IonHeader className={styles.headerContainer}>
                 <h1 className={styles.title}> {capitalizeFirstLetter(title)} </h1>
                 <p className={styles.subtitle}>{subHeaderData()}</p>

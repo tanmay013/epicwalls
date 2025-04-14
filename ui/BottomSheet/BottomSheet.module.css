@@ -10,6 +10,7 @@
   
   .sheetContainer {
     padding: 16px 32px 32px 32px;
+    padding-bottom: calc(var(--safe-area-inset-bottom) + 32px);
     background: rgba(136, 146, 225, 0.8);
     border-radius: 24px 24px 0px 0px;
   }

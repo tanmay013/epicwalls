@@ -2,23 +2,34 @@ import { useEffect, useState } from 'react';
 import { checkCachedImage, cacheImage } from '../../utils/imageCache';
 
 const CachedImage = ({ src, alt = '', style = {}, className = '', onLoad }) => {
-  const [displaySrc, setDisplaySrc] = useState(src);
+  const [displaySrc, setDisplaySrc] = useState(null);
 
   useEffect(() => {
     let mounted = true;
 
-    // First: check cache
-    checkCachedImage(src).then((cached) => {
-      if (cached && mounted) {
-        setDisplaySrc(cached);
+    const loadImage = async () => {
+      const cached = await checkCachedImage(src);
+      if (mounted) {
+        if (cached) {
+          setDisplaySrc(cached);
+        } else {
+          setDisplaySrc(src); // Only fallback to remote if no cache found
+        }
       }
-    });
 
-    // Always cache in background
-    cacheImage(src).catch(console.error);
+      // Cache it in background
+      cacheImage(src).catch(console.error);
+    };
 
-    return () => { mounted = false };
+    loadImage();
+
+    return () => {
+      mounted = false;
+    };
   }, [src]);
+
+  // Until the image source is determined, render nothing or a placeholder
+  if (!displaySrc) return null;
 
   return (
     <img

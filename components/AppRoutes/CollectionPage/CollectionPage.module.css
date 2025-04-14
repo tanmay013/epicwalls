@@ -93,6 +93,11 @@
     bottom: 2%;
 }
 
+.homePage{
+    padding-top: calc(var(--safe-area-inset-top));
+    padding-bottom: calc(var(--safe-area-inset-bottom));
+}
+
 .footerMain{
     display: flex;
     padding: 0 16px;

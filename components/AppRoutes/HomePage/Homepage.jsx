@@ -13,7 +13,7 @@ const getHomeImages = async(setImageData, imageData, setIsLoading, setError) => 
         const body = {
             "key": "epicwalls",
             "page": imageData?.page ? imageData.page + 1 : 1,
-            "limit": 8
+            "limit": imageData?.page ? 10 : 6
         };
         const url = 'https://code-hustler.com/api/data';
         await axios.post(url,body)
@@ -43,7 +43,7 @@ const getTrendingData = async(setTrendingData, trendingData, setIsLoading, setEr
     const body = {
         "key": "epicwalls",
         "page": trendingData?.page ? trendingData.page + 1 : 1,
-        "limit": 6,
+        "limit": 8,
         "excludedIds": extractIds(trendingData)
     };
     const url = 'https://code-hustler.com/api/trending';
@@ -76,6 +76,20 @@ const Homepage = () => {
             setActivePage(params);
         }
     }, [router.routeInfo])
+
+    useEffect(() => {
+        // Scroll to top when activePage changes
+        const scrollToTop = async () => {
+          // Use Capacitor scrollByPoint or scrollToPoint depending on platform
+          try {
+            await contentRef.current?.scrollToTop(10); // duration in ms (optional smooth scroll)
+          } catch (err) {
+            console.warn('Scroll failed:', err);
+          }
+        };
+      
+        scrollToTop();
+      }, [activePage]);
 
     useEffect(() => {
         const isScrolling = { current: false };
@@ -215,7 +229,7 @@ const Homepage = () => {
     }, [error])
 
     return (
-        <IonPage>
+        <IonPage className={styles.homePage}>
             <IonHeader className={styles.headerContainer} style={activePage == 'trending' ? {padding: '16px 16px 16px'} : {}}>
                 <h1 className={styles.title}> {headerData(activePage)} </h1>
                 <p className={styles.subtitle}>{subHeaderData(activePage)}</p>

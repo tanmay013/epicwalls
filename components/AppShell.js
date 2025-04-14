@@ -11,6 +11,7 @@ import axios from 'axios';
 import UpdateModal from "../ui/UpdateModal/UpdateModal";
 import { Preferences } from '@capacitor/preferences';
 import { Browser } from '@capacitor/browser';
+import { SafeArea } from "@capacitor-community/safe-area";
 
 setupIonicReact({});
 
@@ -63,6 +64,15 @@ const AppShell = () => {
     getCurrentAppVersion();
   }, []);
 
+  SafeArea.enable({
+    config: {
+      customColorsForSystemBars: true,
+      statusBarColor: '#00000000', // transparent
+      statusBarContent: 'dark',
+      navigationBarColor: '#00000000', // transparent
+      navigationBarContent: 'dark',
+    },
+  });
 
   const checkUpdateRequirement = async () => {
     if (!version || !latestVersion) return;
