@@ -34,13 +34,13 @@ const WallpaperCard = ({ wallpaper, index, loadedImages, handleImageLoad, handle
         {!loadedImages[wallpaper._id] && <div className={styles.shimmerEffect}></div>}
         {index <= 5 ?  <CachedImage
         className={styles.wallpaperImage}
-            src={wallpaper.imglink}
+            src={wallpaper.galleryImg}
             alt="wallpaper"
             onLoad={() => handleImageLoad(wallpaper._id)}
             style={{ opacity: loadedImages[wallpaper._id] ? 1 : 0, transition: "opacity 0.5s ease-in-out" }}
         /> :  <img
             className={styles.wallpaperImage}
-            src={wallpaper.imglink}
+            src={wallpaper.galleryImg}
             alt="wallpaper"
             onLoad={() => handleImageLoad(wallpaper._id)}
             style={{ opacity: loadedImages[wallpaper._id] ? 1 : 0, transition: "opacity 0.5s ease-in-out" }} // Smooth fade-in

@@ -62,7 +62,7 @@ const ImageCarousel = ({wallpaperData, isLoading, getMoreImages}) => {
         {wallpaperData?.items?.map((data) => (
             <SwiperSlide key={data._id} className={styles.slides} onClick={() => { handleImageClick(data.imglink); }}>
                 <div className={styles.shimmerEffect} style={{height: getAspectRatio(), display: loadedImages[data._id] ? 'none' : "flex"}}></div>
-                <img className={styles.imageSlided} style={{maxHeight: getAspectRatio(), display: !loadedImages[data._id] ? 'none' : "flex", opacity: loadedImages[data._id] ? 1 : 0, transition: "opacity 0.5s ease-in-out" }} src={data.imglink} alt="slider_images" onLoad={() => handleImageLoad(data._id)} />
+                <img className={styles.imageSlided} style={{maxHeight: getAspectRatio(), display: !loadedImages[data._id] ? 'none' : "flex", opacity: loadedImages[data._id] ? 1 : 0, transition: "opacity 0.5s ease-in-out" }} src={data.galleryImg} alt="slider_images" onLoad={() => handleImageLoad(data._id)} />
             </SwiperSlide>
         ))}
         {(!wallpaperData?.items || isLoading) && (
