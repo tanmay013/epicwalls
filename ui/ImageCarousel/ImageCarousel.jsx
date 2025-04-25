@@ -53,21 +53,24 @@ const ImageCarousel = ({wallpaperData, isLoading, getMoreImages}) => {
             grabCursor={true}
             loop={false}
             className={styles.swiper_container}
-            speed={1000}
+            speed={800}
             slidesPerView={1}
             pagination={{ clickable: true }}
             modules={[Pagination]} // Add Pagination module
             onSlideChange={handleSlideChange} // Detect slide change
         >
-        {wallpaperData?.items?.map((data) => (
-            <SwiperSlide key={data._id} className={styles.slides} onClick={() => { handleImageClick(data.imglink); }}>
-                <div className={styles.shimmerEffect} style={{height: getAspectRatio(), display: loadedImages[data._id] ? 'none' : "flex"}}></div>
-                <img className={styles.imageSlided} style={{maxHeight: getAspectRatio(), display: !loadedImages[data._id] ? 'none' : "flex", opacity: loadedImages[data._id] ? 1 : 0, transition: "opacity 0.5s ease-in-out" }} src={data.galleryImg} alt="slider_images" onLoad={() => handleImageLoad(data._id)} />
-            </SwiperSlide>
+        {wallpaperData?.items?.map((data, index) => (
+            <>
+            {data?.compressedImageUrl && <SwiperSlide key={`${data.imageUrl}-${index}`} className={styles.slides} onClick={() => { handleImageClick(data.imageUrl); }}>
+                <div className={styles.shimmerEffect} style={{maxHeight: getAspectRatio(), display: loadedImages[data.imageUrl] ? 'none' : "flex"}}></div>
+                <img className={styles.imageSlided} style={{maxHeight: getAspectRatio(), display: !loadedImages[data.imageUrl] ? 'none' : "flex", opacity: loadedImages[data.imageUrl] ? 1 : 0, transition: "opacity 0.5s ease-in-out" }} src={data.compressedImageUrl} alt="slider_images" onLoad={() => handleImageLoad(data.imageUrl)} />
+            </SwiperSlide>}
+            </>
+       
         ))}
-        {(!wallpaperData?.items || isLoading) && (
+        {(!wallpaperData?.items?.length || isLoading) && (
             <SwiperSlide className={styles.slides}>
-                <div className={styles.shimmerEffect} style={{height: getAspectRatio()}} />
+                <div className={styles.shimmerEffect} style={{maxHeight: getAspectRatio()}} />
             </SwiperSlide>
         )}
   </Swiper>

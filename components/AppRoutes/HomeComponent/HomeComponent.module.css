@@ -27,10 +27,11 @@
 
 .gridInner{
     display: flex;
-    flex-direction: column;
-    height: 100%;
+    flex-direction: row;
+    flex-wrap: wrap;
+    height: auto;
     width: 100%;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
     gap: 12px;
 }

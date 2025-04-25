@@ -38,7 +38,6 @@ const CachedImage = ({ src, alt = '', style = {}, className = '', onLoad }) => {
       style={style}
       className={className}
       onLoad={onLoad}
-      loading="lazy"
     />
   );
 };

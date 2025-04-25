@@ -5,7 +5,7 @@ import { Preferences } from "@capacitor/preferences";
 import WallpaperCard from "@/ui/WallpaperCard/WallpaperCard";
 import DotLoader from "@/ui/DotLoader/DotLoader";
 
-const IS_INITIAL_SHIMMMERS = 3;
+const IS_INITIAL_SHIMMMERS = 6;
 
 const HomeComponent = ({wallpaperData, getMoreImages, homeLoader = true}) => {
 
@@ -53,30 +53,16 @@ const HomeComponent = ({wallpaperData, getMoreImages, homeLoader = true}) => {
         <div className={styles.wallpaperGrid}>
             {wallpaperData?.items && <div className={styles.gridInner}>
                 {wallpaperData?.items?.map((wallpaper, index) => {
-                    if (index % 2 === 0) {
                         return (
-                            <WallpaperCard wallpaper={wallpaper} index={index} loadedImages={loadedImages} handleImageLoad={handleImageLoad} handleImageClick={handleImageClick} key={wallpaper._id} />
+                            <div style={{width: "48%"}} key={wallpaper.imageUrl}>
+                                <WallpaperCard wallpaper={wallpaper} index={index} loadedImages={loadedImages} handleImageLoad={handleImageLoad} handleImageClick={handleImageClick} key={wallpaper.imageUrl} />
+                            </div>
                         );
-                    }
-                })}
-            </div>}
-            {wallpaperData?.items && <div className={styles.gridInner}>
-                {wallpaperData?.items?.map((wallpaper, index) => {
-                    if (index % 2 !== 0) {
-                        return (
-                            <WallpaperCard wallpaper={wallpaper} index={index} loadedImages={loadedImages} handleImageLoad={handleImageLoad} handleImageClick={handleImageClick} key={wallpaper._id} />
-                        );
-                    }
                 })}
             </div>}
             {!wallpaperData?.items && <div className={styles.gridInner}>
                 {[...Array(IS_INITIAL_SHIMMMERS)].map((_, index) => (
                     <WallpaperCard key={`wallpaper-shimmer-${index}`} onlyShimmer={true} />
-                ))}
-            </div>}
-            {!wallpaperData?.items && <div className={styles.gridInner}>
-                {[...Array(IS_INITIAL_SHIMMMERS)].map((_, index) => (
-                    <WallpaperCard key={`wallpaper-shimmer_new-${index}`} onlyShimmer={true} />
                 ))}
             </div>}
         </div>

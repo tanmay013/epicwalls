@@ -21,10 +21,10 @@ const getHomeImages = async(setCategoryData, categoryData, setIsLoading, setErro
     const body = {
         "key": "epicwalls",
         "page": categoryData?.page ? categoryData.page + 1 : 1,
-        "limit": 8,
+        "limit": 10,
         "category": capitalizeFirstLetter(title)
     };
-    const url = 'https://code-hustler.com/api/data';
+    const url = 'https://code-hustler.com/api/EpicWalls/Home';
     await axios.post(url,body)
         .then(async res => { categoryData?.items?.length > 0 ? setCategoryData({...res.data, items: [...categoryData.items, ...res.data.items]}) : setCategoryData(res.data); setIsLoading(false); setError(false); })
         .catch(async error => { setError(true); })        
@@ -130,7 +130,7 @@ export default function CollectionPage() {
     }, []);
 
     const handleMoreImages = () => {
-        if (categoryData?.page < categoryData?.totalPages) {
+        if ((categoryData?.page * categoryData?.items?.length) < (categoryData?.totalPages * categoryData?.items?.length)) {
             getHomeImages(setCategoryData, categoryData, setIsLoading, setError, title);
         }
     };

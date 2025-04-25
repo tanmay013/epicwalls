@@ -14,7 +14,7 @@
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    perspective: 1000px;
+    /* perspective: 1000px; */
   }
   
   /* Image Styling */
@@ -49,7 +49,7 @@
   }
 
   .shimmerEffect {
-    height: 80%;
+    height: 85%;
     width: auto;
     position: relative;
     aspect-ratio: 9 / 16;

@@ -30,20 +30,20 @@ const WallpaperCard = ({ wallpaper, index, loadedImages, handleImageLoad, handle
   }
 
   return (
-    <div className={ styles.walpaperCard} key={wallpaper.id} onClick={() => { handleImageClick(wallpaper.imglink); }} style={customStyle}>
-        {!loadedImages[wallpaper._id] && <div className={styles.shimmerEffect}></div>}
+    <div className={ styles.walpaperCard} key={wallpaper.imageUrl} onClick={() => { handleImageClick(wallpaper.imageUrl); }} style={customStyle}>
+        {!loadedImages[wallpaper.imageUrl] && <div className={styles.shimmerEffect}></div>}
         {index <= 5 ?  <CachedImage
         className={styles.wallpaperImage}
-            src={wallpaper.galleryImg}
+            src={wallpaper.compressedImageUrl || wallpaper.imageUrl}
             alt="wallpaper"
-            onLoad={() => handleImageLoad(wallpaper._id)}
-            style={{ opacity: loadedImages[wallpaper._id] ? 1 : 0, transition: "opacity 0.5s ease-in-out" }}
+            onLoad={() => handleImageLoad(wallpaper.imageUrl)}
+            style={{ opacity: loadedImages[wallpaper.imageUrl] ? 1 : 0, transition: "opacity 0.5s ease-in-out" }}
         /> :  <img
             className={styles.wallpaperImage}
-            src={wallpaper.galleryImg}
+            src={wallpaper.compressedImageUrl || wallpaper.imageUrl}
             alt="wallpaper"
-            onLoad={() => handleImageLoad(wallpaper._id)}
-            style={{ opacity: loadedImages[wallpaper._id] ? 1 : 0, transition: "opacity 0.5s ease-in-out" }} // Smooth fade-in
+            onLoad={() => handleImageLoad(wallpaper.imageUrl)}
+            style={{ opacity: loadedImages[wallpaper.imageUrl] ? 1 : 0, transition: "opacity 0.5s ease-in-out" }} // Smooth fade-in
         />}
       
     </div>

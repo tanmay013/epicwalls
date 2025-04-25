@@ -13,9 +13,9 @@ const getHomeImages = async(setImageData, imageData, setIsLoading, setError) => 
         const body = {
             "key": "epicwalls",
             "page": imageData?.page ? imageData.page + 1 : 1,
-            "limit": imageData?.page ? 10 : 6
+            "limit": imageData?.page ? 20 : 6
         };
-        const url = 'https://code-hustler.com/api/data';
+        const url = 'https://code-hustler.com/api/EpicWalls/Home';
         await axios.post(url,body)
             .then(async res => { imageData?.items?.length > 0 ? setImageData({...res.data, items: [...imageData.items, ...res.data.items]}) : setImageData(res.data); setIsLoading(false); setError(false); })
             .catch(async error => { setError(true); })        
@@ -25,7 +25,7 @@ const getCategoryImages = async(setCategoryData, setIsLoading, setError) => {
     const body = {
         "key": "epicwalls"
     };
-    const url = 'https://code-hustler.com/api/categories';
+    const url = 'https://code-hustler.com/api/EpicWalls/Categories';
     await axios.post(url,body)
         .then(async res => { setCategoryData(res.data?.categories); setIsLoading(false); setError(false); })
         .catch(async error => { setError(true); })        
@@ -46,7 +46,7 @@ const getTrendingData = async(setTrendingData, trendingData, setIsLoading, setEr
         "limit": 8,
         "excludedIds": extractIds(trendingData)
     };
-    const url = 'https://code-hustler.com/api/trending';
+    const url = 'https://code-hustler.com/api/EpicWalls/Trending';
     await axios.post(url,body)
         .then(async res => { trendingData?.items?.length > 0 ? setTrendingData({...res.data, items: [...trendingData.items, ...res.data.items]}) : setTrendingData(res.data); setIsLoading(false); setError(false); })
         .catch(async error => { setError(true); })        
