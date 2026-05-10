@@ -43,7 +43,7 @@ const getTrendingData = async(setTrendingData, trendingData, setIsLoading, setEr
     const body = {
         "key": "epicwalls",
         "page": trendingData?.page ? trendingData.page + 1 : 1,
-        "limit": 8,
+        "limit": 20,
         "excludedIds": extractIds(trendingData)
     };
     const url = 'https://code-hustler.com/api/EpicWalls/Trending';

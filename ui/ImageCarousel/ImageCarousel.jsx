@@ -39,7 +39,7 @@ const ImageCarousel = ({wallpaperData, isLoading, getMoreImages}) => {
         const activeIndex = swiper.activeIndex + 1; // Convert 0-based index to 1-based index
         console.log("Current Slide:", activeIndex, lastFetchedIndex);
 
-        if (activeIndex >= lastFetchedIndex) {
+        if (activeIndex >= lastFetchedIndex - 5) {
             console.log("Fetching more images...");
             getMoreImages(); // Call API to fetch more images
             setLastFetchedIndex(lastFetchedIndex + 6); // Update for the next trigger
@@ -49,15 +49,19 @@ const ImageCarousel = ({wallpaperData, isLoading, getMoreImages}) => {
   return (
         <Swiper
             key={wallpaperData}
-            direction="vertical"  // Enable vertical scrolling
-            grabCursor={true}
+            direction="vertical"
+            grabCursor={false}
             loop={false}
             className={styles.swiper_container}
-            speed={800}
-            slidesPerView={1}
-            pagination={{ clickable: true }}
-            modules={[Pagination]} // Add Pagination module
-            onSlideChange={handleSlideChange} // Detect slide change
+            speed={900}
+            slidesPerView={1} // Show one slide
+            centeredSlides={true}
+            allowTouchMove={true}
+            resistanceRatio={0} // Disable elastic effect
+            threshold={8} // Require more drag to change slide
+            pagination={{ clickable: false }}
+            modules={[Pagination]}
+            onSlideChange={handleSlideChange}
         >
         {wallpaperData?.items?.map((data, index) => (
             <>
@@ -68,7 +72,7 @@ const ImageCarousel = ({wallpaperData, isLoading, getMoreImages}) => {
             </>
        
         ))}
-        {(!wallpaperData?.items?.length || isLoading) && (
+        {(wallpaperData?.items?.length || isLoading) && (
             <SwiperSlide className={styles.slides}>
                 <div className={styles.shimmerEffect} style={{maxHeight: getAspectRatio()}} />
             </SwiperSlide>
